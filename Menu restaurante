@@ -1,0 +1,68 @@
+# Nombre del estudiante: Mario Augusto Nuncira Perez
+# Grupo: 213022_917
+# Programa: Ingenieria Electronica 
+
+# PROBLEMA 2: PROMOCION DE PRODUCTOS 
+
+# 1. CONSTANTES 
+INDICE_NOMBRE = 0
+INDICE_CATEGORIA = 1
+INDICE_PRECIO = 2
+
+CATEGORIA_OBJETIVO = "Platos principales"
+UMBRAL_PRECIO = 20000
+PORCENTAJE_DESCUENTO = 0.15
+
+# 2. ARREGLO BIDIMENSIONAL (MATRIZ)
+MENU = [
+    ["Bandeja paisa", "Platos principales", 25000],
+    ["Arroz con pollo", "Platos principales", 22000],
+    ["Ensalda dulce", "Entradas", 16000],
+    ["Papas a la francesa", "Acompañamientos", 9000],
+    ["Jugo natural", "Bebidas", 7000],
+    ["Cerveza", "Bebidas", 12000]
+]
+
+# 3. FUNCION PARA CALCULAR PRECIO FINAL
+def calcular_precio_final(producto):
+
+    # VARIABLES
+    categoria = producto[INDICE_CATEGORIA]
+    precio_base = producto[INDICE_PRECIO]
+
+    # 4. ESTRUCTURA DE CONTROL
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+        descuento = precio_base * PORCENTAJE_DESCUENTO
+        precio_final = precio_base - descuento
+    else:
+        precio_final = precio_base 
+
+    return precio_final
+
+# 5. FUNCION PARA MOSTRAR RESULTADOS 
+def mostrar_menu():
+
+    print("\n===== MENU DEL RESTAURANTE =====")
+
+    # 6. ESTRUCTURA REPETITIVA
+    for producto in MENU:
+
+          # VARIABLES
+          nombre = producto[INDICE_NOMBRE]
+          precio_base = producto[INDICE_PRECIO]
+          precio_final = calcular_precio_final(producto)
+
+          print("\nProducto:", nombre)
+          print("Precio base: $", precio_base)
+          print("Precio final: $", int(precio_final))
+
+          if precio_final < precio_base:
+                print("Promocion aplicada: SI")
+          else:
+                print("Promocion aplicada: NO")
+
+          print("--------------------------------")
+
+
+# LLAMADA A LA FUNCION
+mostrar_menu()
